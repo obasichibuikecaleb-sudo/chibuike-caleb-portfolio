@@ -1,4 +1,4 @@
-import { Instagram, ArrowUpRight, Mail } from "lucide-react";
+import { Camera, ArrowUpRight, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -63,7 +63,7 @@ const Footer = () => {
               rel="noreferrer"
               className="mt-5 flex items-center gap-3 text-sm text-white/55 transition hover:text-[#E9A3FF]"
             >
-              <Instagram size={17} />
+              <Camera size={17} />
               @obasi_kal
               <ArrowUpRight size={14} />
             </a>

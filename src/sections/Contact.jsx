@@ -1,129 +1,129 @@
+import { Mail, Phone, MessageCircle, Camera, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import {
-  Mail,
-  Phone,
-  MessageCircle,
-  Instagram,
-  ArrowUpRight,
-} from "lucide-react";
-
-const contacts = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "obasichibuike210@gmail.com",
-    description: "For enquiries and collaboration proposals.",
-    href: "mailto:obasichibuike210@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "Call",
-    value: "08164946227",
-    description: "Reach me directly by phone.",
-    href: "tel:+2348164946227",
-  },
-  {
-    icon: MessageCircle,
-    label: "WhatsApp",
-    value: "Start a conversation",
-    description: "Send me a message about your project.",
-    href: "https://wa.me/2348164946227",
-    external: true,
-  },
-  {
-    icon: Instagram,
-    label: "Instagram",
-    value: "@obasi_kal",
-    description: "Connect with me and explore my updates.",
-    href: "https://www.instagram.com/obasi_kal/",
-    external: true,
-  },
-];
 
 const Contact = () => {
+  const contactOptions = [
+    {
+      title: "Email",
+      detail: "obasichibuike210@gmail.com",
+      description: "For collaborations and business enquiries.",
+      icon: Mail,
+      link: "mailto:obasichibuike210@gmail.com",
+    },
+    {
+      title: "Call Me",
+      detail: "08164946227",
+      description: "Let’s discuss your next creative project.",
+      icon: Phone,
+      link: "tel:+2348164946227",
+    },
+    {
+      title: "WhatsApp",
+      detail: "Chat with me directly",
+      description: "Reach out for quick conversations and enquiries.",
+      icon: MessageCircle,
+      link: "https://wa.me/2348164946227",
+    },
+    {
+      title: "Instagram",
+      detail: "@obasi_kal",
+      description: "Follow my creative journey and latest content.",
+      icon: Camera,
+      link: "https://www.instagram.com/obasi_kal/",
+    },
+  ];
+
   return (
-    <section
-      id="contact"
-      className="bg-[#171717] px-6 py-28 text-white lg:px-12"
-    >
+    <section className="min-h-screen bg-[#F7F7F7] px-6 pb-24 pt-36 lg:px-12">
       <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
+          className="max-w-3xl"
         >
-          <p className="mb-5 text-sm font-bold uppercase tracking-[0.25em] text-[#E9A3FF]">
-            Let's work together
+          <p className="mb-5 text-sm font-bold uppercase tracking-[0.25em] text-[#8B48A0]">
+            Get in touch
           </p>
 
-          <h1 className="max-w-4xl text-5xl font-black leading-tight sm:text-7xl">
-            Have a story to tell?
-            <span className="text-[#E9A3FF]"> Let's create it.</span>
+          <h1 className="text-5xl font-black leading-tight tracking-tight text-[#171717] sm:text-6xl lg:text-7xl">
+            Have a project
+            <span className="text-[#8B48A0]"> in mind?</span>
           </h1>
 
-          <div className="mt-8 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <p className="max-w-xl leading-8 text-white/55">
-              Whether you're a brand looking for a creative partner, a business
-              with a project in mind or someone interested in collaborating, I'd
-              love to hear from you.
-            </p>
-
-            <span className="text-sm font-semibold text-[#E9A3FF]">
-              Chibuike Caleb Obasi · Available for collaborations
-            </span>
-          </div>
+          <p className="mt-7 max-w-xl text-base leading-8 text-[#171717]/60">
+            I'd love to hear about your ideas, discuss collaborations, and
+            explore how we can create content that connects with your audience.
+          </p>
         </motion.div>
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {contacts.map((contact, index) => {
-            const Icon = contact.icon;
+        <div className="mt-16 grid gap-5 sm:grid-cols-2">
+          {contactOptions.map((option, index) => {
+            const Icon = option.icon;
 
             return (
               <motion.a
-                key={contact.label}
-                href={contact.href}
-                target={contact.external ? "_blank" : undefined}
-                rel={contact.external ? "noreferrer" : undefined}
+                key={option.title}
+                href={option.link}
+                target={
+                  option.title === "WhatsApp" || option.title === "Instagram"
+                    ? "_blank"
+                    : undefined
+                }
+                rel={
+                  option.title === "WhatsApp" || option.title === "Instagram"
+                    ? "noreferrer"
+                    : undefined
+                }
                 initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group flex min-h-[250px] flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#E9A3FF]/60 hover:bg-white/[0.06]"
+                className="group rounded-3xl border border-black/5 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E9A3FF]/15 text-[#E9A3FF] transition group-hover:bg-[#E9A3FF] group-hover:text-[#171717]">
-                    <Icon size={23} />
+                <div className="flex items-start justify-between">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E9A3FF]/30 text-[#8B48A0]">
+                    <Icon size={25} />
                   </div>
 
                   <ArrowUpRight
-                    size={20}
-                    className="text-white/30 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#E9A3FF]"
+                    size={22}
+                    className="text-[#171717]/30 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#8B48A0]"
                   />
                 </div>
 
-                <div className="mt-auto pt-10">
-                  <p className="text-sm text-white/40">{contact.label}</p>
+                <h2 className="mt-8 text-2xl font-bold text-[#171717]">
+                  {option.title}
+                </h2>
 
-                  <p className="mt-2 break-all font-bold">{contact.value}</p>
+                <p className="mt-2 font-semibold text-[#8B48A0]">
+                  {option.detail}
+                </p>
 
-                  <p className="mt-3 text-xs leading-6 text-white/40">
-                    {contact.description}
-                  </p>
-                </div>
+                <p className="mt-4 text-sm leading-7 text-[#171717]/50">
+                  {option.description}
+                </p>
               </motion.a>
             );
           })}
         </div>
 
-        <div className="mt-20 border-t border-white/10 pt-10 text-center">
-          <h2 className="text-2xl font-black sm:text-3xl">
-            Good ideas deserve to be brought to life.
+        <div className="mt-16 rounded-3xl bg-[#171717] px-8 py-12 text-center text-white sm:px-12">
+          <h2 className="text-3xl font-black sm:text-4xl">
+            Let's create something meaningful.
           </h2>
 
-          <p className="mt-4 text-sm leading-7 text-white/45">
-            I look forward to hearing from you.
+          <p className="mx-auto mt-4 max-w-xl leading-7 text-white/55">
+            Have a brand, product, or idea you'd love to bring to life? Let's
+            make it happen.
           </p>
+
+          <a
+            href="mailto:obasichibuike210@gmail.com"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#E9A3FF] px-7 py-4 font-semibold text-[#171717] transition hover:bg-white"
+          >
+            Send Me an Email
+            <ArrowUpRight size={18} />
+          </a>
         </div>
       </div>
     </section>
